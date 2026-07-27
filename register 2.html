@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nexus — Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Archivo:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0e0710;
+    --bg-panel: #170c1c;
+    --line: #33232f;
+    --pink: #f5197d;
+    --pink-soft: #f5197d33;
+    --white: #f4eef2;
+    --grey: #a99aa5;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 24px;
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    background:rgba(14,7,16,0.9);
+    backdrop-filter:blur(8px);
+    z-index:10;
+  }
+  .wordmark{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:1.1rem;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .wordmark span{color:var(--pink);}
+  main{
+    max-width:640px;
+    margin:0 auto;
+    padding:40px 24px 100px;
+  }
+  .eyebrow{
+    font-size:0.75rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--pink);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:2.1rem;
+    line-height:1.08;
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  .intro{
+    color:var(--grey);
+    font-size:0.98rem;
+    line-height:1.55;
+    margin-bottom:36px;
+    max-width:52ch;
+  }
+  .step-label{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--pink);
+    margin:38px 0 4px;
+  }
+  .section-title{
+    font-size:1.1rem;
+    font-weight:700;
+    margin:0 0 18px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+  .field{ margin-bottom:22px; }
+  label{
+    display:block;
+    font-size:0.9rem;
+    font-weight:700;
+    margin-bottom:8px;
+    color:var(--white);
+  }
+  .hint{
+    display:block;
+    font-weight:400;
+    font-size:0.82rem;
+    color:var(--grey);
+    margin-top:4px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea,
+  select{
+    width:100%;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    color:var(--white);
+    font-family:'Manrope', sans-serif;
+    font-size:0.98rem;
+    padding:14px 15px;
+    border-radius:10px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus, textarea:focus, select:focus{
+    outline:none;
+    border-color:var(--pink);
+    box-shadow:0 0 0 3px var(--pink-soft);
+  }
+  textarea{ min-height:96px; resize:vertical; }
+  select{ appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%23a99aa5' stroke-width='1.6' fill='none' fill-rule='evenodd'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 15px center;
+  }
+  .radio-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .radio-pill{
+    position:relative;
+  }
+  .radio-pill input{
+    position:absolute;
+    opacity:0;
+    inset:0;
+    cursor:pointer;
+  }
+  .radio-pill span{
+    display:block;
+    padding:11px 18px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:0.88rem;
+    color:var(--grey);
+    background:var(--bg-panel);
+    transition:all .15s ease;
+  }
+  .radio-pill input:checked + span{
+    border-color:var(--pink);
+    color:var(--white);
+    background:var(--pink-soft);
+  }
+  .checkbox-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .checkbox-pill{ position:relative; }
+  .checkbox-pill input{
+    position:absolute;
+    opacity:0;
+    inset:0;
+    cursor:pointer;
+  }
+  .checkbox-pill span{
+    display:block;
+    padding:10px 16px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-size:0.86rem;
+    color:var(--grey);
+    background:var(--bg-panel);
+    transition:all .15s ease;
+  }
+  .checkbox-pill input:checked + span{
+    border-color:var(--pink);
+    color:var(--white);
+    background:var(--pink-soft);
+  }
+  button[type="submit"]{
+    width:100%;
+    margin-top:16px;
+    padding:17px;
+    background:var(--pink);
+    color:#170a12;
+    border:none;
+    border-radius:10px;
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:1rem;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    transition:transform .1s ease, background .15s ease;
+  }
+  button[type="submit"]:hover{ background:#ff3a91; }
+  button[type="submit"]:active{ transform:scale(0.99); }
+  .fine-print{
+    text-align:center;
+    color:var(--grey);
+    font-size:0.8rem;
+    margin-top:16px;
+    line-height:1.5;
+  }
+  .success{
+    display:none;
+    text-align:center;
+    padding:80px 24px;
+  }
+  .success.show{ display:block; }
+  .form-wrap.hide{ display:none; }
+  .success h2{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:1.6rem;
+    margin-bottom:12px;
+  }
+  .success p{ color:var(--grey); line-height:1.6; }
+  .success-mark{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--pink-soft);
+    border:1px solid var(--pink);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+    font-size:1.4rem;
+    color:var(--pink);
+  }
+  @media (max-width:480px){
+    h1{ font-size:1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">THE <span>NEXUS</span></div>
+</header>
+
+<main>
+  <div class="form-wrap" id="formWrap">
+    <div class="eyebrow">The Nexus 2026 · Becoming</div>
+    <h1>Complete your registration</h1>
+    <p class="intro">You've secured your spot with payment — now tell us a bit about you so we can shape the room around who's in it.</p>
+
+    <!--
+      SETUP NOTE (FormSubmit.co — free, no signup, no submission cap):
+      1. Replace YOUR-EMAIL-HERE below with your real email address.
+      2. Submit the form once after it's live — FormSubmit sends you a
+         one-time "Activate Form" confirmation email. Click it once.
+      3. After that, every submission emails you directly and automatically.
+         No account, no dashboard login needed.
+    -->
+    <form id="regForm" action="https://formsubmit.co/ajax/YOUR-EMAIL-HERE" method="POST">
+      <input type="hidden" name="_subject" value="New Nexus registration" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <div class="step-label">About you</div>
+      <div class="section-title">Let's start with the basics</div>
+
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="Full name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="Email" required>
+      </div>
+
+      <div class="field">
+        <label for="whatsapp">WhatsApp number</label>
+        <input type="tel" id="whatsapp" name="WhatsApp number" placeholder="e.g. 08012345678" required>
+      </div>
+
+      <div class="step-label">Your work</div>
+      <div class="section-title">What you're building</div>
+
+      <div class="field">
+        <label for="whatYouDo">What do you do?</label>
+        <input type="text" id="whatYouDo" name="What they do" placeholder="e.g. Founder, Student, Designer" required>
+      </div>
+
+      <div class="field">
+        <label for="details">Tell us more about it</label>
+        <span class="hint" style="margin-bottom:8px;">A sentence or two on what you're working on, studying, or building.</span>
+        <textarea id="details" name="Details about what they do" required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Which stage are you at right now?</label>
+        <div class="radio-group">
+          <label class="radio-pill"><input type="radio" name="Current stage" value="Just starting out" required><span>Just starting out</span></label>
+          <label class="radio-pill"><input type="radio" name="Current stage" value="Building momentum"><span>Building momentum</span></label>
+          <label class="radio-pill"><input type="radio" name="Current stage" value="Established, looking to grow"><span>Established, looking to grow</span></label>
+          <label class="radio-pill"><input type="radio" name="Current stage" value="Still figuring it out"><span>Still figuring it out</span></label>
+        </div>
+      </div>
+
+      <div class="step-label">Why you're here</div>
+      <div class="section-title">What you're hoping for</div>
+
+      <div class="field">
+        <label for="hope">What do you hope to gain from The Nexus?</label>
+        <textarea id="hope" name="What they hope to gain" required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Which areas are you most interested in?</label>
+        <span class="hint" style="margin-bottom:10px;">Select all that apply.</span>
+        <div class="checkbox-grid">
+          <label class="checkbox-pill"><input type="checkbox" name="Areas of interest" value="Entrepreneurship"><span>Entrepreneurship</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="Areas of interest" value="Career & professional growth"><span>Career & professional growth</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="Areas of interest" value="Creativity & content"><span>Creativity & content</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="Areas of interest" value="Leadership"><span>Leadership</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="Areas of interest" value="Faith & purpose"><span>Faith & purpose</span></label>
+          <label class="checkbox-pill"><input type="checkbox" name="Areas of interest" value="Networking"><span>Networking</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="question">If you could get one question answered at The Nexus, what would it be?</label>
+        <textarea id="question" name="A question they would like answered" required></textarea>
+      </div>
+
+      <div class="step-label">Almost done</div>
+      <div class="section-title">A couple more things</div>
+
+      <div class="field">
+        <label for="heardFrom">How did you hear about The Nexus?</label>
+        <select id="heardFrom" name="How they heard about The Nexus" required>
+          <option value="" disabled selected>Select an option</option>
+          <option>Instagram</option>
+          <option>WhatsApp</option>
+          <option>A friend</option>
+          <option>Twitter / X</option>
+          <option>TikTok</option>
+          <option>Flyer / poster</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Have you attended The Nexus before?</label>
+        <div class="radio-group">
+          <label class="radio-pill"><input type="radio" name="Attended before" value="Yes" required><span>Yes</span></label>
+          <label class="radio-pill"><input type="radio" name="Attended before" value="No"><span>No, first time</span></label>
+        </div>
+      </div>
+
+      <button type="submit">Submit registration</button>
+      <p class="fine-print">Your spot is only confirmed once payment has been received. This form is for registration details only.</p>
+    </form>
+  </div>
+
+  <div class="success" id="successMsg">
+    <div class="success-mark">✓</div>
+    <h2>You're in.</h2>
+    <p>Thanks for registering for The Nexus: Becoming.<br>We'll be in touch on WhatsApp with everything you need before Sat. 14th Nov 2026.</p>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('regForm');
+  const formWrap = document.getElementById('formWrap');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(form);
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    })
+    .then((response) => {
+      if (response.ok) {
+        formWrap.classList.add('hide');
+        successMsg.classList.add('show');
+        window.scrollTo(0,0);
+      } else {
+        alert('Could not submit — please check your details and try again.');
+      }
+    })
+    .catch((error) => {
+      alert('Something went wrong submitting the form. Please check your connection and try again.');
+      console.error(error);
+    });
+  });
+</script>
+
+</body>
+</html>
